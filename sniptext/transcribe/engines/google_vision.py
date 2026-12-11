@@ -8,7 +8,7 @@ from typing import Optional
 import httpx
 from PIL import Image
 
-from sniptext.services.secrets import get_secret
+from sniptext.services.secrets import get_secret, redact_secret_text
 from sniptext.transcribe.base import (
     VISION_SYSTEM_PROMPT,
     VISION_USER_PROMPT,
@@ -23,7 +23,7 @@ class GoogleVisionTranscriber:
 
     def __init__(
         self,
-        model: str = "gemini-2.0-flash",
+        model: str = "gemini-3.6-flash",
         api_key: Optional[str] = None,
     ) -> None:
         self.model = model
@@ -81,4 +81,8 @@ class GoogleVisionTranscriber:
                 format="markdown" if prefer_markdown else "plain",
             )
         except Exception as exc:
-            return TranscriptResult(text="", engine=self.name, error=str(exc))
+            return TranscriptResult(
+                text="",
+                engine=self.name,
+                error=redact_secret_text(str(exc)),
+            )

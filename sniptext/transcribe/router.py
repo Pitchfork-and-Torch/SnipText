@@ -7,7 +7,7 @@ from typing import Any, Optional
 
 from PIL import Image
 
-from sniptext.services.secrets import has_any_vision_key
+from sniptext.services.secrets import has_any_vision_key, redact_secret_text
 from sniptext.transcribe.base import TranscriptResult
 from sniptext.transcribe.postprocess import shape_output
 from sniptext.transcribe.engines.anthropic_vision import AnthropicVisionTranscriber
@@ -101,7 +101,9 @@ class EngineRouter:
             return TranscriptResult(
                 text="",
                 engine=result.engine if result else "vision",
-                error=result.error or "AI transcription failed (ai_only mode, no local fallback)",
+                error=redact_secret_text(
+                    result.error or "AI transcription failed (ai_only mode, no local fallback)"
+                ),
             )
 
         # ai_first
@@ -109,7 +111,10 @@ class EngineRouter:
             result = self._run_vision(image, languages, prefer_md)
             if result.ok:
                 return self._apply_format(result)
-            log.warning("Vision failed (%s); falling back to local", result.error)
+            log.warning(
+                "Vision failed (%s); falling back to local",
+                redact_secret_text(result.error or ""),
+            )
         return self._apply_format(self._run_local(image, languages, prefer_md))
 
     def transcribe_local_only(self, image: Image.Image) -> TranscriptResult:
@@ -130,7 +135,7 @@ class EngineRouter:
             last = eng.transcribe(image, languages=languages, prefer_markdown=prefer_md)
             if last.ok:
                 return last
-            log.info("Engine %s failed: %s", eng.name, last.error)
+            log.info("Engine %s failed: %s", eng.name, redact_secret_text(last.error or ""))
         return last
 
     def _run_local(
@@ -154,7 +159,7 @@ class EngineRouter:
             if last.ok:
                 return last
             if last.error:
-                log.info("Engine %s: %s", eng.name, last.error)
+                log.info("Engine %s: %s", eng.name, redact_secret_text(last.error))
         if not last.ok and not last.error:
             last.error = "No text detected"
         return last

@@ -1,5 +1,8 @@
 # SnipText next
 
+## Done 2026-12-10
+- **2.0.2:** Sitemap matches the app version. Landing contrast, keyboard focus, and phone nav links. Brand compose reads this repo.
+
 ## Done 2026-09-24
 - **2.0.1 Read Image:** read a clipboard image or an image file. One hotkey listener, duplicate shortcuts dropped. Last region written atomically and only after a successful grab. Output format `line`. Shutter test does not play audio. History stays text only.
 

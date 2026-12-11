@@ -6,7 +6,7 @@
   --bg-elev: #0f172a;
   --ink: #f1f5f9;
   --muted: #94a3b8;
-  --faint: #64748b;
+  --faint: #7d8da3;
   --cyan: #5bdbff;
   --cyan-dim: rgba(91, 219, 255, 0.14);
   --line: rgba(148, 163, 184, 0.16);
@@ -66,6 +66,13 @@ a {
 
 a:hover {
   text-decoration: underline;
+}
+
+a:focus-visible,
+.btn:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
 }
 
 .noise {
@@ -435,6 +442,22 @@ kbd {
   font-weight: 600;
   font-family: var(--font-display);
   list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.faq-list summary::after {
+  content: "+";
+  color: var(--cyan);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.faq-list details[open] summary::after {
+  content: "-";
 }
 
 .faq-list summary::-webkit-details-marker {
@@ -491,12 +514,26 @@ kbd {
     grid-template-columns: 1fr;
   }
 
-  .nav a:not(.nav-x) {
-    display: none;
+  .top {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .nav {
+    width: 100%;
+    gap: 0.35rem 1rem;
+  }
+
+  .nav a {
+    padding: 0.35rem 0;
   }
 
   .hero-inner {
     padding-top: 3rem;
+  }
+
+  .cta-band-inner .btn {
+    width: 100%;
   }
 }
 
@@ -507,5 +544,9 @@ kbd {
 
   .btn {
     transition: none;
+  }
+
+  .btn:hover {
+    transform: none;
   }
 }

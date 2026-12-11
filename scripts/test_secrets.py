@@ -39,6 +39,17 @@ def main() -> int:
         secrets.set_secret("google_api_key", "fake-file-only")
         written = json.loads(path.read_text(encoding="utf-8"))
         assert written["google_api_key"] == "fake-file-only"
+
+    leaked = (
+        "Client error 404 for url "
+        "'https://example.test/v1/models/demo:generateContent?key=fake-key-value'"
+    )
+    clean = secrets.redact_secret_text(leaked)
+    assert "fake-key-value" not in clean
+    assert "key=redacted" in clean
+    bearer = secrets.redact_secret_text("Authorization: Bearer fake-token-value")
+    assert "fake-token-value" not in bearer
+    assert bearer.endswith("Bearer redacted")
     print("secrets ok")
     return 0
 
