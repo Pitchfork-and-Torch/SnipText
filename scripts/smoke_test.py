@@ -15,10 +15,14 @@ from sniptext.capture.grabber import capture_region
 from sniptext.capture.monitors import list_monitors
 from sniptext.services.config import DEFAULT_CONFIG
 from sniptext.services.hotkey import hotkey_to_pynput, normalize_hotkey
+from sniptext.services.providers import PROVIDER_BY_ID
+from sniptext.transcribe.engines.google_vision import GoogleVisionTranscriber
 from sniptext.transcribe.router import EngineRouter
 
 
 def main() -> int:
+    assert GoogleVisionTranscriber().model == "gemini-3.6-flash"
+    assert PROVIDER_BY_ID["google"].default_model == "gemini-3.6-flash"
     assert normalize_hotkey("Ctrl+Shift+T") == "ctrl+shift+t"
     assert "ctrl" in hotkey_to_pynput("ctrl+shift+t")
 

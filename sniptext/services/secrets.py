@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Optional
@@ -141,3 +142,18 @@ def get_all_keys() -> dict[str, Optional[str]]:
 
 def has_any_vision_key() -> bool:
     return any(get_secret(n) for n in KEY_NAMES)
+
+
+_SECRET_QUERY = re.compile(
+    r"([?&](?:key|api_key|access_token|token)=)[^&\s\"']+",
+    re.IGNORECASE,
+)
+_BEARER = re.compile(r"(?i)(bearer\s+)\S+")
+
+
+def redact_secret_text(text: str) -> str:
+    """Remove credential values from exception text before it is logged or shown."""
+    if not text:
+        return ""
+    out = _SECRET_QUERY.sub(r"\1redacted", text)
+    return _BEARER.sub(r"\1redacted", out)

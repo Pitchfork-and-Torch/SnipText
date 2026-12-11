@@ -2,16 +2,14 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
-ROOT = Path(os.environ["USERPROFILE"]) / "SnipText"
+ROOT = Path(__file__).resolve().parents[1]
 BRAND = ROOT / "brand"
 LAND = ROOT / "landing" / "public"
 ASSETS = ROOT / "assets"
-DESK = Path(os.environ["USERPROFILE"]) / "Desktop" / "SnipText-tweet-ready"
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -38,7 +36,7 @@ def main() -> None:
     BRAND.mkdir(parents=True, exist_ok=True)
     (LAND / "assets").mkdir(parents=True, exist_ok=True)
     ASSETS.mkdir(parents=True, exist_ok=True)
-    DESK.mkdir(parents=True, exist_ok=True)
+    ver = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 
     src_logo = BRAND / "logo-source.jpg"
     src_hero = BRAND / "hero-bg-source.jpg"
@@ -77,7 +75,7 @@ def main() -> None:
     card.paste(badge, (72, 90), badge)
     draw = ImageDraw.Draw(card)
     draw.text((220, 100), "SnipText", font=font(64, True), fill=(248, 250, 252, 255))
-    draw.text((220, 178), "2.0.1 Read Image  -  Snip. Read. Clipboard.", font=font(22), fill=(91, 219, 255, 255))
+    draw.text((220, 178), f"{ver} Read Image  -  Snip. Read. Clipboard.", font=font(22), fill=(91, 219, 255, 255))
     draw.text((72, 280), "Click. Drag. Or a copied image.", font=font(42, True), fill=(241, 245, 249, 255))
     draw.text((72, 340), "Text from a region, a replay, or a picture", font=font(24), fill=(203, 213, 225, 255))
     draw.text((72, 376), "already on the clipboard. The picture stays in memory.", font=font(24), fill=(203, 213, 225, 255))
@@ -97,7 +95,6 @@ def main() -> None:
         LAND / "og.jpg",
         LAND / "share-card.jpg",
         BRAND / "tweet-card-1200x630.jpg",
-        DESK / "tweet-card-1200x630.jpg",
     ):
         og.save(path, quality=92, optimize=True)
     og.save(LAND / "og.png", optimize=True)
@@ -112,7 +109,7 @@ def main() -> None:
     mark = logo_512.resize((88, 88), Image.Resampling.LANCZOS)
     inf.paste(mark, (72, 48), mark)
     d.text((180, 55), "SnipText", font=font(48, True), fill=(248, 250, 252, 255))
-    d.text((180, 112), "2.0.1 Read Image. Snip, replay, or read a picture.", font=font(24), fill=(148, 163, 184, 255))
+    d.text((180, 112), f"{ver} Read Image. Snip, replay, or read a picture.", font=font(24), fill=(148, 163, 184, 255))
     cards_info = [
         (80, "Click", "Press the hotkey.\nA calm dim overlay\ncovers every display."),
         (580, "Drag", "Draw a region like the\nSnipping Tool - live\nsize, Escape cancels."),
@@ -146,7 +143,8 @@ def main() -> None:
     inf_rgb = inf.convert("RGB")
     inf_rgb.save(BRAND / "infographic-landscape.jpg", quality=93)
     inf_rgb.save(LAND / "assets" / "infographic.jpg", quality=93)
-    inf_rgb.save(DESK / "infographic-landscape.jpg", quality=93)
+    inf_rgb.save(BRAND / "infographic-landscape.png", optimize=True)
+    inf_rgb.save(LAND / "assets" / "infographic.png", optimize=True)
     print("infographic ok")
 
     hero = Image.open(src_hero).convert("RGB")

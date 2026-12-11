@@ -9,6 +9,8 @@ from typing import Optional
 
 from PIL import Image, ImageDraw
 
+from sniptext.services.secrets import redact_secret_text
+
 
 @dataclass(frozen=True)
 class ProviderInfo:
@@ -58,7 +60,7 @@ PROVIDERS: tuple[ProviderInfo, ...] = (
         short="Google",
         get_key_url="https://aistudio.google.com/apikey",
         help_blurb="Uses Gemini vision. Create an API key in Google AI Studio, paste, then Test.",
-        default_model="gemini-2.0-flash",
+        default_model="gemini-3.6-flash",
     ),
 )
 
@@ -303,8 +305,8 @@ def _friendly_error(raw: str, label: str = "API") -> str:
         return f"{label}: model not found. Try the default model for this provider."
     if "connection" in low or "timeout" in low or "network" in low:
         return f"{label}: network error. Check internet / VPN / firewall."
-    # Truncate technical noise
-    msg = " ".join((raw or "Unknown error").split())
+    # Truncate technical noise. Never echo a key that was embedded in a URL.
+    msg = redact_secret_text(" ".join((raw or "Unknown error").split()))
     if len(msg) > 180:
         msg = msg[:177] + "..."
     return f"{label}: {msg}"

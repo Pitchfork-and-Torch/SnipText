@@ -4,7 +4,7 @@
 
 Premium desktop utility: snip any on-screen region and get **accurate text on your clipboard** - like Snipping Tool, but the deliverable is text, not a PNG.
 
-[![Version](https://img.shields.io/badge/version-2.0.1-5BDBFF)](https://github.com/Pitchfork-and-Torch/SnipText/releases/latest)
+[![Version](https://img.shields.io/badge/version-2.0.2-5BDBFF)](https://github.com/Pitchfork-and-Torch/SnipText/releases/latest)
 [![Site](https://img.shields.io/badge/site-sniptext.jonbailey.xyz-5BDBFF)](https://sniptext.jonbailey.xyz/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Credit](https://img.shields.io/badge/credit-Pitchfork--and--Torch-111827)](NOTICE)
@@ -35,7 +35,7 @@ Optional editable preview. Vision AI when you connect a key. Local OCR when you 
 
 ## Download (Windows)
 
-**Current package: v2.0.1 Read Image** (region snip, replay last region, clipboard image, or an image file)
+**Current package: v2.0.2 Read Image** (region snip, replay last region, clipboard image, or an image file)
 
 1. Open the [latest release](https://github.com/Pitchfork-and-Torch/SnipText/releases/latest)
 2. Download `SnipText-Windows-portable.zip`
